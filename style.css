@@ -1,0 +1,361 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at 50% 80%,
+        #48212f,
+        #140f1d 75%
+    );
+    color: #f8e6d9;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+/* Briefumschlag */
+
+#envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin: auto;
+    background: #d7bda0;
+    border-radius: 4px;
+    box-shadow: 0 12px 30px #0006;
+    perspective: 800px;
+}
+
+#envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f4e3cd;
+    clip-path: polygon(0 0, 55% 55%, 0 100%);
+}
+
+#envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f8e9d4;
+    clip-path: polygon(
+        100% 0, 45% 55%, 0 100%, 100% 100%
+    );
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #ead6bc;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+/* Rotes Herzsiegel */
+
+#heart {
+    position: absolute;
+    left: 50%;
+    top: 61%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ce505b,
+        #8a172c
+    );
+    color: #ffd7ce;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 4;
+    box-shadow: 0 3px 12px #50232b88;
+    animation: pulse 2s infinite;
+    touch-action: manipulation;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+#hint {
+    margin-top: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Sternenhimmel */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: #ffe5bd;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #ffe5bd88;
+    animation: twinkle infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* Öffnungsanimation */
+
+#envelope {
+    transition: opacity 1s ease,
+                transform 1s ease;
+}
+
+#envelope::before,
+#envelope::after {
+    z-index: 2;
+}
+
+#heart {
+    transition: opacity 0.6s ease;
+}
+
+#paper {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    background: #fff9ec;
+    border-radius: 3px;
+    z-index: 1;
+    transition: transform 1.5s ease;
+}
+
+#envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+#envelope.open #heart {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#envelope.open #paper {
+    transform: translateY(-110px);
+    transition-delay: 0.8s;
+}
+
+#envelope.fade {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Liebesbrief */
+
+#letter {
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 32px 26px;
+    background: linear-gradient(
+        135deg,
+        #fff9ec,
+        #f1e2cc
+    );
+    color: #5d3538;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px #0005;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+#letter.visible {
+    animation: revealLetter 1.8s ease both;
+}
+
+#letter h2 {
+    font-size: 28px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.letter-heart {
+    color: #a02f46;
+    font-size: 26px;
+}
+
+.last-words {
+    font-style: italic;
+    color: #a02f46;
+    font-size: 20px;
+    margin-top: 35px;
+}
+
+@keyframes revealLetter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Übergang zur letzten Szene */
+
+#letter {
+    transition: opacity 1.5s ease;
+}
+
+#letter.disappear {
+    opacity: 0;
+}
+
+#continue {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 22px;
+    background: transparent;
+    border: 1px solid #a02f4666;
+    border-radius: 30px;
+    color: #a02f46;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* Die letzte Szene */
+
+#finale {
+    position: fixed;
+    inset: 0;
+}
+
+/* Die beiden Sterne */
+
+.love-star {
+    position: absolute;
+    top: 30%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff7e2;
+
+    box-shadow:
+        0 0 12px 4px #fff3cf99,
+        0 0 40px 10px #e9b9b844;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        left 17s ease-in-out,
+        opacity 1.5s ease;
+}
+
+#star-left {
+    left: 13%;
+}
+
+#star-right {
+    left: 87%;
+}
+
+#finale.unite .love-star {
+    left: 50%;
+}
+
+/* Die eingeblendeten Worte */
+
+#final-text {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 550px;
+
+    font-size: clamp(18px, 5vw, 25px);
+    font-style: italic;
+    line-height: 1.8;
+    color: #f8e6d9;
+
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+#final-text.show {
+    opacity: 1;
+}
+
+/* Das vereinte Herz */
+
+#final-heart {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 75px;
+    color: #ed9cae;
+    text-shadow: 0 0 30px #ff809c;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+
+    animation: finalPulse 2.6s infinite;
+}
+
+@keyframes finalPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
